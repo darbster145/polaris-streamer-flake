@@ -1,0 +1,14 @@
+diff --git a/src/config.cpp b/src/config.cpp
+index 6a7041f..1aa548f 100644
+--- a/src/config.cpp
++++ b/src/config.cpp
+@@ -1370,6 +1370,9 @@ namespace config {
+     // TODO: Android can possibly support this
+     if (!fs::exists(stream.file_apps.c_str())) {
+       fs::copy_file(POLARIS_ASSETS_DIR "/apps.json", stream.file_apps);
++      // The bundled default comes from a read-only store path; copy_file keeps
++      // its mode, which would leave the user's library unwritable.
++      fs::permissions(stream.file_apps, fs::perms::owner_read | fs::perms::owner_write, fs::perm_options::add);
+     }
+ #endif
+ 
