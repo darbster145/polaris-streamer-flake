@@ -108,7 +108,10 @@ stdenv'.mkDerivation (finalAttrs: {
     else
       null;
 
-  patches = [ ./patches/prebuilt-web-ui.patch ];
+  patches = [
+    ./patches/prebuilt-web-ui.patch
+    ./patches/writable-default-apps.patch
+  ];
 
   nativeBuildInputs = [
     cmake
